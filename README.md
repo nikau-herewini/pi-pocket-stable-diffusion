@@ -35,11 +35,12 @@ Other revisions are not guaranteed compatible. This does **not** support ComfyUI
 
 ## Install
 
-Review `stable-diffusion.ts`, `stable-diffusion-browser/`, and all files in
-`stable-diffusion/` before activation. A drop-in runs with the Pi Pocket
-server's rights.
+Review `extensions/stable-diffusion.ts`, `extensions/stable-diffusion-browser/`,
+and all files in `extensions/stable-diffusion/` before activation. A drop-in
+runs with the Pi Pocket server's rights.
 
-Copy these files from a reviewed commit into the Pi Pocket **data folder**:
+The repository's `extensions/` folder is the drop-in bundle. Copy it from a
+reviewed commit into the Pi Pocket **data folder**:
 
 ```text
 extensions/

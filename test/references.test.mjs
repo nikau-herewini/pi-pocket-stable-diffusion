@@ -4,8 +4,8 @@ import { mkdtemp, mkdir, writeFile, rm, symlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { resizeImage } from '@earendil-works/pi-coding-agent';
-import { referenceLoader, dimensions } from '../stable-diffusion/references.mjs';
-import { createDecoder } from '../stable-diffusion/decode.mjs';
+import { referenceLoader, dimensions } from '../extensions/stable-diffusion/references.mjs';
+import { createDecoder } from '../extensions/stable-diffusion/decode.mjs';
 import { png } from './support.mjs';
 
 async function setup(t) {

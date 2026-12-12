@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { configuration } from '../stable-diffusion/config.mjs';
-import { createService, MEMO } from '../stable-diffusion/service.mjs';
+import { configuration } from '../extensions/stable-diffusion/config.mjs';
+import { createService, MEMO } from '../extensions/stable-diffusion/service.mjs';
 import { fixture, journal, Lock, ready, response, completed } from './support.mjs';
 
 const args = { prompt: 'A small lighthouse', seed: 42 };

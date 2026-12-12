@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fixture, ready, response, png } from './support.mjs';
-import { LIMITS } from '../stable-diffusion/service.mjs';
+import { LIMITS } from '../extensions/stable-diffusion/service.mjs';
 const args = { prompt: 'A lighthouse' };
 for (const [name, mutate] of [
   ['wrong dimensions', result => { result.images[0].b64_json = png(64, 64).toString('base64'); }],

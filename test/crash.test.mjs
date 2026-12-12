@@ -5,8 +5,8 @@ import { once } from 'node:events';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { configuration } from '../stable-diffusion/config.mjs';
-import { createService } from '../stable-diffusion/service.mjs';
+import { configuration } from '../extensions/stable-diffusion/config.mjs';
+import { createService } from '../extensions/stable-diffusion/service.mjs';
 import { journal, Lock, completed, values } from './support.mjs';
 
 for (const phase of ['unknown', 'known']) test(`SIGKILL at ${phase} submission boundary never causes a second POST`, { timeout: 10000 }, async t => {

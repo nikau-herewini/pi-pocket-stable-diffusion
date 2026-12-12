@@ -1,6 +1,6 @@
 import { join } from 'node:path';
-import { configuration } from '../stable-diffusion/config.mjs';
-import { createService } from '../stable-diffusion/service.mjs';
+import { configuration } from '../extensions/stable-diffusion/config.mjs';
+import { createService } from '../extensions/stable-diffusion/service.mjs';
 import { journal, Lock, ready, response, values } from './support.mjs';
 
 const [root, phase] = process.argv.slice(2);
