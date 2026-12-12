@@ -2,8 +2,8 @@ import { deflateSync } from 'node:zlib';
 import { mkdtemp, rm, writeFile, rename, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { configuration, DEFAULT_PRESETS } from '../stable-diffusion/config.mjs';
-import { createService } from '../stable-diffusion/service.mjs';
+import { configuration, DEFAULT_PRESETS } from '../extensions/stable-diffusion/config.mjs';
+import { createService } from '../extensions/stable-diffusion/service.mjs';
 
 export function png(width = 512, height = 512) {
   const chunk = (type, bytes) => {

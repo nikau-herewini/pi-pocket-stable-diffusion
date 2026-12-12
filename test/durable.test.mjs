@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createModels } from '@earendil-works/pi-ai/models';
 import { BACKGROUND_CONTEXT } from '@earendil-works/chord/context';
-import create, { ImageLock } from '../stable-diffusion.ts';
+import create, { ImageLock } from '../extensions/stable-diffusion.ts';
 import { values, completed } from './support.mjs';
-import { configuration } from '../stable-diffusion/config.mjs';
+import { configuration } from '../extensions/stable-diffusion/config.mjs';
 
 const context = BACKGROUND_CONTEXT;
 test('real Pi Durable stores one lock across conversations and reopening; owner recovery uses the real commit host', async t => {

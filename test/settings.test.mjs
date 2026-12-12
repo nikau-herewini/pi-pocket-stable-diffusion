@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import setup, { draftFromSettings, presetRows, settingsPatch } from '../stable-diffusion-browser/index.js';
-import { DEFAULT_PRESETS, configuration } from '../stable-diffusion/config.mjs';
-import { ImageLock } from '../stable-diffusion.ts';
+import setup, { draftFromSettings, presetRows, settingsPatch } from '../extensions/stable-diffusion-browser/index.js';
+import { DEFAULT_PRESETS, configuration } from '../extensions/stable-diffusion/config.mjs';
+import { ImageLock } from '../extensions/stable-diffusion.ts';
 
 export const snapshot = () => ({ fields: [{ name: 'presets', default: DEFAULT_PRESETS }], values: { endpoint: 'http://127.0.0.1:8080', timeoutMinutes: 20, presets: DEFAULT_PRESETS }, set: ['endpoint', 'presets', 'token'] });
 
@@ -53,7 +53,7 @@ test('client adds one owner settings sheet, its stylesheet, and menu/launcher en
   assert.equal(registered.sheet.title, 'Stable Diffusion'); assert.equal(registered.sheet.wide, true);
   assert.equal(registered.sheet.id, 'settings'); assert.equal(registered.menu.sheet, 'settings'); assert.equal(registered.launcher.sheet, 'settings');
   assert.equal(ImageLock.definition.kind, 'x.stable-diffusion.lock'); assert.equal(ImageLock.definition.version, 1);
-  const source = await readFile(new URL('../stable-diffusion.ts', import.meta.url), 'utf8');
+  const source = await readFile(new URL('../extensions/stable-diffusion.ts', import.meta.url), 'utf8');
   assert.match(source, /\* @title Stable Diffusion/);
   assert.match(source, /name: 'stable-diffusion'/);
 });

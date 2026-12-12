@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import create, { pocketApi } from '../stable-diffusion.ts';
+import create, { pocketApi } from '../extensions/stable-diffusion.ts';
 import { values } from './support.mjs';
 
 test('module loads against Pi packages and registers settings, tools, and owner-only commands', async () => {

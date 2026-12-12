@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createDecoder } from '../stable-diffusion/decode.mjs';
-import { referenceLoader } from '../stable-diffusion/references.mjs';
+import { createDecoder } from '../extensions/stable-diffusion/decode.mjs';
+import { referenceLoader } from '../extensions/stable-diffusion/references.mjs';
 import { fixture, png } from './support.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';

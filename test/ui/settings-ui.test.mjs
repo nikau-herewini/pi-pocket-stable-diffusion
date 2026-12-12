@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { DEFAULT_PRESETS } from '../../stable-diffusion/config.mjs';
+import { DEFAULT_PRESETS } from '../../extensions/stable-diffusion/config.mjs';
 import { browserFixture, fill, clickText, loaded, saved } from './harness.mjs';
 
 for (const width of [390, 1280]) test(`structured settings work at ${width}px without horizontal overflow`, { timeout: 30000 }, async t => {

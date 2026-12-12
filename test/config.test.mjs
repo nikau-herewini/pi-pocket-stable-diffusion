@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { configuration, planRequest, hash } from '../stable-diffusion/config.mjs';
+import { configuration, planRequest, hash } from '../extensions/stable-diffusion/config.mjs';
 import { values } from './support.mjs';
 
 test('model fingerprints ignore JSON object key order but preserve array order', () => {

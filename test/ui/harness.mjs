@@ -3,16 +3,16 @@ import { readFile, access, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import puppeteer from 'puppeteer-core';
-import { DEFAULT_PRESETS } from '../../stable-diffusion/config.mjs';
+import { DEFAULT_PRESETS } from '../../extensions/stable-diffusion/config.mjs';
 
 export async function browserFixture(t, { width = 390, height = 844, failLoad = false, legacy = false, presets = DEFAULT_PRESETS, applyStyle = true } = {}) {
   const state = { values: { endpoint: 'https://images.example.org/sd', timeoutMinutes: 20, presets }, secret: 'stored-test-token', patches: [], failLoad, failSave: false };
   const files = new Map([
-    ['/extension.js', new URL('../../stable-diffusion-browser/index.js', import.meta.url)],
+    ['/extension.js', new URL('../../extensions/stable-diffusion-browser/index.js', import.meta.url)],
     ['/preact.js', import.meta.resolve('preact')],
     ['/hooks.js', import.meta.resolve('preact/hooks')],
     ['/htm.js', import.meta.resolve('htm')],
-    ['/style.css', new URL('../../stable-diffusion-browser/style.css', import.meta.url)],
+    ['/style.css', new URL('../../extensions/stable-diffusion-browser/style.css', import.meta.url)],
   ]);
   const server = createServer(async (request, response) => {
     try {
